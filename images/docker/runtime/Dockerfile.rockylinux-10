@@ -3,12 +3,12 @@
 
 FROM rockylinux/rockylinux:10
 
-ARG ONEAPI_RUNTIME_LIBS_VERSION="2026.2.0-178.x86_64"
+ARG ONEAPI_RUNTIME_LIBS_VERSION="2026.2.1-4.x86_64"
 
 # Install dependencies for Intel® oneAPI Libraries
 RUN dnf update -y && \
     dnf install -y --allowerasing \
-        cmake procps make gcc gcc-c++ kernel-devel pkgconfig which bzip2 openssh-server openssh-clients wget net-tools git diffutils && \
+        cmake procps make gcc gcc-c++ kernel-devel pkgconfig which bzip2 openssh-server openssh-clients wget net-tools git diffutils libatomic && \
     dnf clean all && \
     rm -rf /var/cache/dnf
 
