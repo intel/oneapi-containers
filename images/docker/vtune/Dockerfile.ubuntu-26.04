@@ -3,7 +3,7 @@
 
 FROM ubuntu:26.04
 
-ARG ONEAPI_VTUNE_VERSION="2026.8.0-559"
+ARG ONEAPI_VTUNE_VERSION="2026.8.1-7"
 
 RUN apt-get update && apt-get upgrade -y && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
