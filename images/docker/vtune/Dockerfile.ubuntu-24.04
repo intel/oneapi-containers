@@ -3,7 +3,7 @@
 
 FROM ubuntu:24.04
 
-ARG ONEAPI_VTUNE_VERSION="2026.8.0-559"
+ARG ONEAPI_VTUNE_VERSION="2026.8.1-7"
 
 RUN apt-get update && apt-get upgrade -y && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -12,7 +12,7 @@ RUN apt-get update && apt-get upgrade -y && \
 
 # repository to install Intel® oneAPI Libraries
 RUN curl -fsSL https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | tee /usr/share/keyrings/intel-oneapi-archive-keyring.gpg && \
-    echo "deb [signed-by=/usr/share/keyrings/intel-oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main " > /etc/apt/sources.list.d/oneAPI.list
+    echo "deb [signed-by=/usr/share/keyrings/intel-oneapi-archive-keyring.gpg] https://s3-us-west-2.amazonaws.com/deb.qa.intel.com/staging/oneapi all main main" > /etc/apt/sources.list.d/oneAPI.list
 # Repository to install Intel® Graphics Driver
 ARG REPOSITORY="ppa:kobuk-team/intel-graphics"
 RUN add-apt-repository -y ${REPOSITORY}
